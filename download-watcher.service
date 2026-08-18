@@ -1,0 +1,9 @@
+[Unit]
+Description=Vigila la carpeta Downloads y organiza archivos nuevos
+
+[Service]
+ExecStart=/usr/bin/inotifywait -m -e close_write -e moved_to /home/TU_USUARIO/Downloads --format '%f' --event-action-delay 1 | while read -r file; do /home/TU_USUARIO/path/to/tu-script-organizador.sh; done
+Restart=always
+
+[Install]
+WantedBy=default.target
