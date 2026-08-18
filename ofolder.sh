@@ -3,6 +3,16 @@
 cd "$HOME/Downloads" || exit
 shopt -s nocaseglob
 
+# Detect size 
+PREDIR_SIZE=-1
+SIZENOW=$(du -s . 2>/dev/null | cut -f1)
+
+while [ "$PREDIR_SIZE" -ne "$SIZENOW" ]; do
+    PREDIR_SIZE="$SIZENOW"
+    sleep 10
+    SIZENOW=$(du -s . 2>/dev/null | cut -f1)
+done
+
 # Definimos arreglos
 DOCUMENTS=(txt md pdf odt doc docx xls xlsx ppt pptx rtf csv epub tex)
 PICTURES=(jpg jpeg png webp gif bmp svg tiff ico)
